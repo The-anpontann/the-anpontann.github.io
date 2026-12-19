@@ -80,6 +80,20 @@
   .stat .k{font-size:.73rem;color:var(--faint);font-weight:700}
   section{padding:2.8rem 0 .6rem;scroll-margin-top:5.5rem}
   h2{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.45;margin:0 0 .6rem}
+  /* ウィンドウ最小化みたいに、セクションごと閉じたり開いたり */
+  .sec-head{display:flex;align-items:center;gap:.7rem;margin:0 0 .6rem}
+  .sec-head h2{margin:0}
+  .min-btn{flex:none;width:2.5rem;height:2.5rem;min-height:2.5rem;border-radius:50%;
+    border:3px solid var(--accent);background:#fff;color:var(--accent-deep);
+    font-size:1.35rem;font-weight:900;line-height:1;display:inline-flex;
+    align-items:center;justify-content:center;box-shadow:var(--shadow);
+    transition:transform .15s,background .15s,color .15s;padding:0}
+  .min-btn:hover{transform:translateY(-2px);background:var(--accent-soft)}
+  .min-btn:focus-visible{outline:3px solid var(--accent-deep);outline-offset:2px}
+  section.collapsed .min-btn{background:var(--accent);color:#fff}
+  .sec-body{overflow:hidden;transition:height .35s ease,opacity .3s ease}
+  section.collapsed{padding-bottom:0}
+  section.collapsed .sec-body{opacity:0}
   .sec-lead{color:var(--soft);max-width:720px;margin:0 0 1.4rem;font-weight:500}
   .news{background:#fff;border:3px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
   .news-row{display:flex;gap:1rem;padding:.85rem 1.1rem;border-bottom:2px dashed var(--line);align-items:baseline;flex-wrap:wrap}
@@ -340,6 +354,87 @@
 </div></footer>
 
 <script>
+/* セクションをウィンドウ最小化みたいに閉じたり開いたりできるようにする */
+(function(){
+  var sections = document.querySelectorAll("main section[id]");
+  var byId = {};
+  function setOpen(section, btn, body, open, animate){
+    section.classList.toggle("collapsed", !open);
+    btn.textContent = open ? "−" : "＋";
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    var title = section.querySelector("h2").textContent;
+    btn.setAttribute("aria-label", title + (open ? "を閉じる（最小化）" : "を開く"));
+    btn.title = open ? "最小化" : "開く";
+    if(!animate){
+      body.style.height = open ? "" : "0px";
+      body.hidden = !open;
+      return;
+    }
+    if(open){
+      body.hidden = false;
+      body.style.height = "0px";
+      void body.offsetHeight;
+      body.style.height = body.scrollHeight + "px";
+      body.addEventListener("transitionend", function done(e){
+        if(e.propertyName !== "height") return;
+        body.style.height = "";
+        body.removeEventListener("transitionend", done);
+      });
+    }else{
+      body.style.height = body.scrollHeight + "px";
+      void body.offsetHeight;
+      body.style.height = "0px";
+      body.addEventListener("transitionend", function done(e){
+        if(e.propertyName !== "height") return;
+        if(section.classList.contains("collapsed")) body.hidden = true;
+        body.removeEventListener("transitionend", done);
+      });
+    }
+  }
+  Array.prototype.forEach.call(sections, function(section){
+    var h2 = section.querySelector("h2");
+    if(!h2) return;
+    var head = document.createElement("div");
+    head.className = "sec-head";
+    section.insertBefore(head, h2);
+    head.appendChild(h2);
+    var body = document.createElement("div");
+    body.className = "sec-body";
+    body.id = section.id + "-body";
+    while(head.nextSibling) body.appendChild(head.nextSibling);
+    section.appendChild(body);
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "min-btn";
+    btn.setAttribute("aria-controls", body.id);
+    head.appendChild(btn);
+    var entry = {section:section, btn:btn, body:body};
+    byId[section.id] = entry;
+    setOpen(section, btn, body, true, false);
+    btn.addEventListener("click", function(){
+      var animate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setOpen(section, btn, body, section.classList.contains("collapsed"), animate);
+    });
+  });
+  /* 閉じているセクションへリンクで飛ぶときは、先に開いてから移動する */
+  function openFromHash(){
+    var id = decodeURIComponent((location.hash || "").slice(1));
+    var entry = byId[id];
+    if(entry && entry.section.classList.contains("collapsed")){
+      setOpen(entry.section, entry.btn, entry.body, true, false);
+    }
+  }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    var entry = byId[a.getAttribute("href").slice(1)];
+    if(entry && entry.section.classList.contains("collapsed")){
+      setOpen(entry.section, entry.btn, entry.body, true, false);
+    }
+  });
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
+})();
 var CITIZENS = [
   {name:"あんぽんたん", sub:"共和国の代表的国民 ／ 最初に発見された国民", img:"assets/anpontan.svg",
    aura:"紫（内側ラベンダー）", tint:"#f1ebfe", pop:"154,000匹",
