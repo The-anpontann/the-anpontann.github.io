@@ -150,6 +150,25 @@
   .posters a:hover{transform:translateY(-3px)}
   .posters img{width:100%;height:auto}
   .posters figcaption{font-weight:900;margin-top:.45rem;line-height:1.4}
+  .routine-list{display:grid;gap:.9rem}
+  .routine-card{background:#fff;border:3px solid var(--rc,var(--line));border-radius:24px;
+    padding:1rem 1.15rem;box-shadow:var(--shadow)}
+  .routine-head{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+  .routine-head .art{width:76px;height:76px;flex:none;display:flex;align-items:center;justify-content:center;
+    border-radius:16px;background:var(--rt,var(--accent-soft));padding:.3rem}
+  .routine-head .art img{max-height:68px;width:auto}
+  .routine-head .art img.big{transform:scale(1.12)}
+  .routine-head h3{margin:0;font-size:1.15rem;font-weight:900;line-height:1.4}
+  .routine-head .range{font-weight:900;color:var(--rc,var(--accent-deep));line-height:1.4}
+  .routine-bar{flex:1 1 220px;min-width:200px}
+  .routine-track{position:relative;height:16px;border-radius:999px;background:#ece7f7}
+  .routine-fill{position:absolute;top:0;height:100%;border-radius:999px;background:var(--rc,var(--accent))}
+  .routine-scale{position:relative;height:1.1rem;font-size:.68rem;color:var(--faint);font-weight:700}
+  .routine-scale span{position:absolute;transform:translateX(-50%)}
+  .routine-card p{margin:.55rem 0 0;color:var(--soft);font-size:.95rem}
+  .routine-note{background:#fff;border:3px solid var(--line);border-radius:24px;padding:1rem 1.15rem;
+    box-shadow:var(--shadow);color:var(--soft)}
+  .routine-note b{color:var(--ink)}
   footer{margin-top:3.2rem;padding:0 clamp(.6rem,4vw,2.6rem) 2.4rem}
   .footer-in{max-width:1240px;margin:0 auto;background:#fff;border-radius:2.4rem;box-shadow:var(--shadow);
     padding:2rem 1rem 2.2rem;text-align:center}
@@ -164,7 +183,7 @@
 <nav class="topnav"><div class="topnav-in">
   <a class="brand" href="#top">あんぽんたん共和国</a>
   <div class="navlinks">
-    <a href="#news">お知らせ</a><a href="#citizens">国民紹介</a><a href="#country">国のこと</a>
+    <a href="#news">お知らせ</a><a href="#citizens">国民紹介</a><a href="#routine">ルーティーン</a><a href="#country">国のこと</a>
     <a href="#play">ゲーム</a><a href="#poster">ポスター</a>
   </div>
 </div></nav>
@@ -195,6 +214,8 @@
   <h2 class="rainbow-sm" data-text="お知らせ">お知らせ</h2>
   <div class="news">
     <div class="news-row"><span class="news-date">2026.12.19</span><span class="tag">NEW</span>
+      <span><a href="#routine">国民のルーティーン表</a>を追加しました。国民全員の一日を1枚で見比べられます。</span></div>
+    <div class="news-row"><span class="news-date">2026.12.19</span><span class="tag">NEW</span>
       <span>国民ポスターが<b>8枚</b>そろいました。<a href="#poster">ポスター</a>で全部見られます。</span></div>
     <div class="news-row"><span class="news-date">2026.12.18</span><span class="tag">公開</span>
       <span>公式ホームページができました。作ったのは、もちろん<b>ぽんぽんたん</b>です。</span></div>
@@ -212,6 +233,16 @@
   <div class="grid" id="citizenGrid"></div>
   <div class="detail" id="citizenDetail" aria-live="polite"></div>
   <p class="hint">※ イラストはすべて原画です。たんほんたんの単体イラストも入りました。</p>
+</section>
+
+<section id="routine">
+  <h2 class="rainbow-sm" data-text="国民のルーティーン">国民のルーティーン</h2>
+  <p class="sec-lead">国民全員の一日を1枚の表にまとめました。一番の早起きは<b>5:30</b>起床のにゃんぽんたん、
+  一番遅いのは<b>7:00</b>起床のあほんたんで、かくれんぼはなんと5時間ぶっ通し。
+  一番早く寝るのはプログラミング担当のぽんぽんたん（19:00）です。
+  ちゃんぽんたんとたんほんたんの一日は、まだ決まっていません。イラストはすべて本家の原画です。</p>
+  <div class="routine-list" id="routineList"></div>
+  <p class="hint">出典：国民の設定 第5〜12部（akitoの文章のまま）</p>
 </section>
 
 <section id="country">
@@ -378,6 +409,43 @@ function select(i){
     '<span class="fact">数 <b>'+c.pop+'</b></span>'+facts+'</div></div>';
 }
 select(0);
+/* 国民のルーティーン（イラストは本家原画SVG） */
+var ROUTINES = [
+  {name:"あんぽんたん", img:"assets/anpontan.svg", color:"#7b2ff7", tint:"#f1ebfe", from:6.5, to:22,
+   text:"6:30 起きる → 7:00 朝ごはんとスマホで連絡 → 8:00 かくれんぼ → 9:30 おやつ → 10:00 かくれんぼ続行 → 11:00 どんぐり都へテレポート → 14:00 ぽん作り → 15:00 ラーメン → 16:00 スペシャルプレート → 17:00 かくれんぼ → 18:00〜19:00 風呂 → 20:00 ゲーム → 22:00 おやすみ"},
+  {name:"たんたんめん", img:"assets/tantanmen.svg", color:"#e03a2b", tint:"#fef3e2", from:6.5, to:20,
+   text:"6:30 あんぽんたん起床通知で起きる → 7:00 かくれんぼ約束 → 8:00 かくれんぼ → 9:30 おやつ → 10:00 かくれんぼ続行 → 11:00 解散 → 12:00 昼食ラーメン → 13:00 蕎麦川 → 14:00 ゲーム → 15:00 ぽんぽんたんに白米差し入れ → 16:00 ぽん作り（楽しすぎて2時間）→ 19:00 風呂終わり → 20:00 寝る"},
+  {name:"あんぽん太郎", img:"assets/anpontan.svg", big:true, color:"#5b21b6", tint:"#f1ebfe", from:6, to:21,
+   text:"6:00 起きる → 7:00 ラーメン → 8:00 おにぎり降る場所でおにぎり → 9:30 ぽん作り → 13:30 のめり込みすぎた → 14:00 たんたんめんとゲーム → 15:00 ぽんぽんたんとラーメン＆白米 → 16:00〜18:00 ぽん作り → 19:00 スペシャルプレート → 20:00 風呂 → 21:00 寝る"},
+  {name:"あほんたん", img:"assets/ahontan.svg", color:"#2f7df6", tint:"#e3f0fe", from:7, to:22,
+   text:"7:00 起きる → 7:30 ラーメン → 8:00〜13:00 かくれんぼ → 14:00 ぽん作り → 15:00〜18:00 ゲーム → 17:30 ラーメン → 19:00 風呂終わり → 20:00 ゲーム → 21:00 蕎麦 → 22:00 あんぽんたんが寝たから寝る"},
+  {name:"ぽんぽんたん（何もない方）", img:"assets/ponpontan.svg", color:"#1da851", tint:"#e6f7e9", from:6, to:20,
+   text:"6:00 おはよう → 9:30 PC → 10:00 白米おかわり10回 → 11:00 ぽん作り → 12:00 かくれんぼ → 17:00 Scratch → 18:00 白米とラーメン → 19:00 風呂 → 20:00 おやすみ"},
+  {name:"ぽんぽんたん（プログラミングする方）", img:"assets/ponpontan.svg", color:"#0e7a3d", tint:"#e6f7e9", from:6, to:19,
+   text:"6:00 おはよう → 9:30 プログラミングルーム → 13:00 ぽん作り（PC）→ 15:00 差し入れ白米 → 16:00 終わって10000ぽん → 18:00 白米ラーメン → 19:00 風呂入っておやすみ"},
+  {name:"にゃんぽんたん", img:"assets/nyanpontan.svg", color:"#f07d12", tint:"#fff0e0", from:5.5, to:20,
+   text:"5:30 おはよう（一番早起き）→ 6:00 ぽんぽんたんとかくれんぼ → 7:30 にゃにゃにゃ → 8:00 ぽん作り → 12:00 ラーメン・白米・パスタ → 14:00 パスタ食べて繁殖 → 18:00 スペシャルプレート → 19:00 風呂 → 20:00 おやすみ"},
+  {name:"たんたんぽん", img:"assets/tantanpon.svg", color:"#f065a7", tint:"#fde8f3", from:6, to:22,
+   text:"6:00 おはよう → 8:00 かくれんぼ → 10:00 ぽん作り → 12:00 ラーメン → 14:00 またぽん作り → 18:00 風呂 → 20:00 ゲーム → 22:00 お休み"}
+];
+function fmtTime(h){
+  var hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+  return hh + ":" + (mm < 10 ? "0" : "") + mm;
+}
+var scaleHTML = [6,8,10,12,14,16,18,20,22].map(function(h){
+  return '<span style="left:' + ((h - 5) / 18 * 100) + '%">' + h + '</span>';
+}).join("");
+document.getElementById("routineList").innerHTML = ROUTINES.map(function(r){
+  var left = (r.from - 5) / 18 * 100, width = (r.to - r.from) / 18 * 100;
+  return '<div class="routine-card" style="--rc:' + r.color + ';--rt:' + r.tint + '">' +
+    '<div class="routine-head">' +
+    '<div class="art"><img src="' + r.img + '" alt="' + r.name + 'の原画イラスト"' + (r.big ? ' class="big"' : '') + ' /></div>' +
+    '<div><h3>' + r.name + '</h3><div class="range">' + fmtTime(r.from) + ' 〜 ' + fmtTime(r.to) + '</div></div>' +
+    '<div class="routine-bar"><div class="routine-track"><div class="routine-fill" style="left:' + left + '%;width:' + width + '%"></div></div>' +
+    '<div class="routine-scale">' + scaleHTML + '</div></div></div>' +
+    '<p>' + r.text + '</p></div>';
+}).join("") +
+  '<div class="routine-note"><b>ちゃんぽんたん・たんほんたんの一日は、まだ決まってないよ</b></div>';
 var ponInput = document.getElementById("ponInput");
 var yenOut = document.getElementById("yenOut");
 function convert(){
