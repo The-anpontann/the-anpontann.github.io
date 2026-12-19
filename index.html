@@ -228,6 +228,8 @@
   <h2 class="rainbow-sm" data-text="お知らせ">お知らせ</h2>
   <div class="news">
     <div class="news-row"><span class="news-date">2026.12.19</span><span class="tag">NEW</span>
+      <span><b>ちゃんぽんたんの一日</b>が決まりました！ <a href="#routine">ルーティーン表</a>に追加しています。ぽんはどんぐり<b>2個</b>で作られることも決まりました。</span></div>
+    <div class="news-row"><span class="news-date">2026.12.19</span><span class="tag">NEW</span>
       <span><a href="#routine">国民のルーティーン表</a>を追加しました。国民全員の一日を1枚で見比べられます。</span></div>
     <div class="news-row"><span class="news-date">2026.12.19</span><span class="tag">NEW</span>
       <span>国民ポスターが<b>8枚</b>そろいました。<a href="#poster">ポスター</a>で全部見られます。</span></div>
@@ -252,11 +254,11 @@
 <section id="routine">
   <h2 class="rainbow-sm" data-text="国民のルーティーン">国民のルーティーン</h2>
   <p class="sec-lead">国民全員の一日を1枚の表にまとめました。一番の早起きは<b>5:30</b>起床のにゃんぽんたん、
-  一番遅いのは<b>7:00</b>起床のあほんたんで、かくれんぼはなんと5時間ぶっ通し。
+  一番遅いのは<b>7:00</b>起床のあほんたんとちゃんぽんたんで、あほんたんのかくれんぼはなんと5時間ぶっ通し。
   一番早く寝るのはプログラミング担当のぽんぽんたん（19:00）です。
-  ちゃんぽんたんとたんほんたんの一日は、まだ決まっていません。イラストはすべて本家の原画です。</p>
+  ちゃんぽんたんの一日も決まって、7:00起床・20:00就寝です。たんほんたんの一日だけ、まだ決まっていません。イラストはすべて本家の原画です。</p>
   <div class="routine-list" id="routineList"></div>
-  <p class="hint">出典：国民の設定 第5〜12部（akitoの文章のまま）</p>
+  <p class="hint">出典：国民の設定（akitoの文章のまま）</p>
 </section>
 
 <section id="country">
@@ -284,7 +286,7 @@
       </div>
       <div class="panel" style="margin-bottom:.9rem">
         <h3>通貨「ぽん」と、どんぐり経済</h3>
-        <p>通貨は<b>ぽん</b>（1ぽん = 500円）。硬貨のぽんとお札のぽんがあり、どっちも<b>どんぐり</b>で作られます。
+        <p>通貨は<b>ぽん</b>（1ぽん = 500円）。硬貨のぽんとお札のぽんがあり、どっちも<b>どんぐり</b>で作られます。ぽん1個を作るのに、どんぐりは<b>2個</b>使います。
         どんぐり都で集めたどんぐりを剥いて、薄黄色の実を国連公認の謎の機械でお金に変えるため、GDPは世界1位です。</p>
         <div class="calc">
           <label for="ponInput">ぽん → 円 換算</label>
@@ -466,8 +468,8 @@ var CITIZENS = [
    facts:["起床：5:30（全種で一番早い）","大好物：パスタ"]},
   {name:"ちゃんぽんたん", sub:"2026年12月14日に発見された新しい国民", img:"assets/chanpontan.svg", isNew:true,
    aura:"赤", tint:"#fde8e8", pop:"まだ未定",
-   desc:"優しすぎる性格で、もの作りも大好き。名前のとおり、ちゃんぽんを食べると繁殖します（ラーメン繁殖も可）。たんたんめんは外側赤・内側黄色なので、赤いオーラのちゃんぽんたんとは見分けがつきます。",
-   facts:["性格：優しすぎ","繁殖：ちゃんぽんを食べる"]},
+   desc:"優しすぎる性格で、もの作りも大好き。ちゃんぽんは、ただ食べるだけでは繁殖しません。「繁殖したいなー」と思いながら食べると繁殖できます（ラーメン繁殖も可）。たんたんめんは外側赤・内側黄色なので、赤いオーラのちゃんぽんたんとは見分けがつきます。",
+   facts:["性格：優しすぎ・物づくり好き","繁殖：「繁殖したいなー」と思いながらちゃんぽんを食べる"]},
   {name:"たんほんたん", sub:"2026年12月14日に発見された新しい国民", img:"assets/tanhontan.svg", isNew:true,
    aura:"灰色", tint:"#ececf1", pop:"まだ未定",
    desc:"灰色のオーラを持つ、やさしい性格の国民。発見されたばかりで、繁殖の方法や数はまだ決まっていません。",
@@ -521,7 +523,9 @@ var ROUTINES = [
   {name:"にゃんぽんたん", img:"assets/nyanpontan.svg", color:"#f07d12", tint:"#fff0e0", from:5.5, to:20,
    text:"5:30 おはよう（一番早起き）→ 6:00 ぽんぽんたんとかくれんぼ → 7:30 にゃにゃにゃ → 8:00 ぽん作り → 12:00 ラーメン・白米・パスタ → 14:00 パスタ食べて繁殖 → 18:00 スペシャルプレート → 19:00 風呂 → 20:00 おやすみ"},
   {name:"たんたんぽん", img:"assets/tantanpon.svg", color:"#f065a7", tint:"#fde8f3", from:6, to:22,
-   text:"6:00 おはよう → 8:00 かくれんぼ → 10:00 ぽん作り → 12:00 ラーメン → 14:00 またぽん作り → 18:00 風呂 → 20:00 ゲーム → 22:00 お休み"}
+   text:"6:00 おはよう → 8:00 かくれんぼ → 10:00 ぽん作り → 12:00 ラーメン → 14:00 またぽん作り → 18:00 風呂 → 20:00 ゲーム → 22:00 お休み"},
+  {name:"ちゃんぽんたん", img:"assets/chanpontan.svg", color:"#dc2626", tint:"#fde8e8", from:7, to:20,
+   text:"7:00 おはよう → 8:00 ちゃんぽん食べる → 8:30 ごちそうさまでした → 9:00 かくれんぼ → 10:00 かくれんぼ終わり、ぽん作りgo → 11:00 ぽん作り楽しい（終わったらどんぐり原料ラーメン。ぽん作りしなくても10ぽん）→ 12:00 ぽんぽんたんとたんほんたんとゲーム制作 → 13:00 昼寝 → 14:00 ちゃんぽん食べる → 15:00 大盛り美味しかった → 16:00 あんぽんたんと合流、ラーメン → 17:00 人間の胃袋って何（あぽたちは食べたらすぐエネルギー変換）→ 18:00 風呂 → 19:00 物づくり → 20:00 おやすみ"}
 ];
 function fmtTime(h){
   var hh = Math.floor(h), mm = Math.round((h - hh) * 60);
@@ -540,7 +544,7 @@ document.getElementById("routineList").innerHTML = ROUTINES.map(function(r){
     '<div class="routine-scale">' + scaleHTML + '</div></div></div>' +
     '<p>' + r.text + '</p></div>';
 }).join("") +
-  '<div class="routine-note"><b>ちゃんぽんたん・たんほんたんの一日は、まだ決まってないよ</b></div>';
+  '<div class="routine-note"><b>たんほんたんの一日は、まだ決まってないよ</b></div>';
 var ponInput = document.getElementById("ponInput");
 var yenOut = document.getElementById("yenOut");
 function convert(){
