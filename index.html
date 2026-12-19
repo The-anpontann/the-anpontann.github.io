@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>あんぽんたん共和国 公式ホームページ</title>
+<meta name="description" content="あんぽんたん共和国の公式ホームページ。国民9種類の紹介、国のこと、法律、あんぽんたん語、ゲームとアニメへの入口。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#ece4fb; --surface:#ffffff; --ink:#241a3d; --soft:#4c3f74; --faint:#7d6fa8;
+    --line:#d9cdf5; --accent:#7b2ff7; --accent-deep:#5b21b6; --accent-soft:#f1ebfe;
+    --gold:#b45309; --gold-bg:#fdf3e3;
+    --shadow:0 8px 24px rgba(91,33,182,.12); --shadow-lg:0 20px 48px rgba(91,33,182,.18);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  img{max-width:100%;display:block}
+  a{color:var(--accent-deep);text-underline-offset:3px}
+  button{font:inherit;cursor:pointer;min-height:2.25rem}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 1rem}
+  /* デザイン画像どおり：黒文字の真下に、横方向の虹グラデーション文字を
+     少しだけずらして置き、下と左下からだけ覗かせる（7色を重ねない） */
+  .rainbow,.rainbow-sm{color:#111;font-weight:900;position:relative;isolation:isolate;
+    width:fit-content;max-width:100%}
+  .rainbow::before,.rainbow-sm::before{
+    content:attr(data-text) / "";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(90deg,#ff0000,#ff7f00,#ffee00,#00e676,#00e5ff,#2979ff,#7c4dff,#e040fb,#ff0000);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    transform:translate(-.02em,.08em);pointer-events:none;user-select:none}
+  .topnav{position:sticky;top:0;z-index:60;padding:0 clamp(.6rem,4vw,2.6rem)}
+  .topnav-in{max-width:1240px;margin:0 auto;background:#fff;border-radius:0 0 2.4rem 2.4rem;
+    box-shadow:0 6px 20px rgba(91,33,182,.10);
+    padding:.7rem clamp(1rem,3.5vw,2.2rem);display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+  .brand{font-weight:900;font-size:1.12rem;white-space:nowrap;color:var(--accent);text-decoration:none}
+  .navlinks{display:flex;gap:.2rem 1.3rem;flex-wrap:wrap;flex:1}
+  .navlinks a{color:var(--accent);text-decoration:none;font-size:1.02rem;font-weight:700;white-space:nowrap;
+    padding:.35rem .2rem;min-height:2.25rem;display:inline-flex;align-items:center;border-radius:999px}
+  .navlinks a:hover{color:var(--accent-deep);text-decoration:underline;text-underline-offset:4px}
+  @media (max-width:640px){
+    .topnav{padding:0 .4rem}
+    .topnav-in{border-radius:0 0 1.6rem 1.6rem;gap:.2rem .9rem;padding:.55rem 1rem}
+    .brand{font-size:1rem}
+    .navlinks{gap:.1rem .9rem}
+    .navlinks a{font-size:.92rem;padding:.3rem .1rem}
+  }
+  .hero{text-align:center;padding:2.6rem 1rem 2.8rem}
+  .hero h1{font-size:clamp(2.4rem,8.5vw,5rem);line-height:1.25;margin:0 auto;letter-spacing:.01em}
+  .hero .subtitle{font-size:clamp(1.5rem,5vw,2.6rem);line-height:1.3;margin:.35rem auto 0}
+  .hero-face{font-size:clamp(44px,9vw,72px);font-weight:900;line-height:1.25;color:#111;margin-top:.6rem}
+  .hero .lead{max-width:760px;margin:.4rem auto 0;font-weight:900;
+    font-size:clamp(1.05rem,3.4vw,1.45rem);line-height:1.7;color:#fff;
+    -webkit-text-stroke:1.6px var(--accent);paint-order:stroke fill;
+    text-shadow:2px 2px 0 var(--accent),-1px -1px 0 var(--accent),1px -1px 0 var(--accent),-1px 1px 0 var(--accent)}
+  .hero-img{margin:1.9rem auto 0;max-width:680px;border-radius:2.6rem;overflow:hidden;
+    border:10px solid var(--accent);box-shadow:var(--shadow-lg);background:#fff}
+  .hero-img img{width:100%}
+  .motto{display:inline-block;margin-top:1.7rem;background:#fff;border:3px solid var(--accent);color:var(--accent-deep);
+    font-weight:900;border-radius:999px;padding:.35rem 1.2rem;box-shadow:var(--shadow);font-size:clamp(.95rem,3vw,1.1rem)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.1rem}
+  .btn{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;font-weight:900;border-radius:999px;
+    padding:.7rem 1.5rem;min-height:2.75rem;border:3px solid var(--accent);transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-solid{background:var(--accent);color:#fff}
+  .btn-ghost{background:#fff;color:var(--accent-deep)}
+  .stats{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.6rem}
+  .stat{background:#fff;border:2px solid var(--line);border-radius:18px;padding:.6rem 1rem;min-width:132px;box-shadow:var(--shadow)}
+  .stat .v{font-weight:900;font-size:1.1rem;color:var(--accent-deep);line-height:1.35}
+  .stat .k{font-size:.73rem;color:var(--faint);font-weight:700}
+  section{padding:2.8rem 0 .6rem;scroll-margin-top:5.5rem}
+  h2{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.45;margin:0 0 .6rem}
+  .sec-lead{color:var(--soft);max-width:720px;margin:0 0 1.4rem;font-weight:500}
+  .news{background:#fff;border:3px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+  .news-row{display:flex;gap:1rem;padding:.85rem 1.1rem;border-bottom:2px dashed var(--line);align-items:baseline;flex-wrap:wrap}
+  .news-row:last-child{border-bottom:0}
+  .news-date{font-weight:900;color:var(--accent-deep);white-space:nowrap;font-size:.9rem}
+  .tag{background:var(--gold-bg);color:var(--gold);font-weight:900;font-size:.72rem;border-radius:999px;padding:.1rem .55rem;white-space:nowrap}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.9rem}
+  @media (min-width:760px){.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+  .card{background:#fff;border:3px solid var(--line);border-radius:24px;padding:1rem .8rem .9rem;
+    text-align:center;box-shadow:var(--shadow);transition:transform .15s,border-color .15s;width:100%;color:var(--ink)}
+  .card:hover{transform:translateY(-3px)}
+  .card[aria-pressed="true"]{border-color:var(--accent)}
+  .card .art{height:128px;display:flex;align-items:flex-end;justify-content:center;border-radius:16px;padding:.4rem}
+  .card .art img{max-height:120px;width:auto}
+  .card .noart{font-size:2.6rem;font-weight:900;color:var(--faint);align-self:center}
+  .card .name{font-weight:900;font-size:1.05rem;margin-top:.55rem;line-height:1.4}
+  .card .aura{font-size:.78rem;color:var(--soft);font-weight:700}
+  .card .new{display:inline-block;background:#dc2626;color:#fff;font-size:.68rem;font-weight:900;
+    border-radius:999px;padding:.05rem .5rem;margin-left:.3rem;vertical-align:2px}
+  .detail{margin-top:1.1rem;background:#fff;border:6px solid var(--accent);border-radius:2rem;
+    box-shadow:var(--shadow-lg);padding:1.3rem;display:grid;gap:1.1rem}
+  @media (min-width:680px){.detail{grid-template-columns:220px 1fr;align-items:center}}
+  .detail .art{border-radius:18px;padding:.8rem;display:flex;align-items:center;justify-content:center;min-height:200px}
+  .detail .art img{max-height:220px;width:auto}
+  .detail h3{margin:0 0 .2rem;font-size:1.45rem;font-weight:900}
+  .detail .sub{color:var(--accent-deep);font-weight:800;font-size:.9rem;margin-bottom:.5rem}
+  .detail p{margin:.4rem 0;color:var(--soft)}
+  .facts{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
+  .fact{background:var(--accent-soft);border:2px solid var(--line);border-radius:999px;padding:.2rem .75rem;font-size:.83rem;font-weight:700}
+  .fact b{color:var(--accent-deep)}
+  .hint{font-size:.85rem;color:var(--faint);font-weight:700;margin-top:.7rem}
+  .cols{display:grid;gap:.9rem}
+  @media (min-width:760px){.cols{grid-template-columns:1fr 1fr}}
+  .panel{background:#fff;border:3px solid var(--line);border-radius:24px;padding:1.15rem 1.25rem;box-shadow:var(--shadow)}
+  .panel h3{margin:0 0 .45rem;font-size:1.08rem;font-weight:900;color:var(--accent-deep)}
+  .panel p{margin:.3rem 0;color:var(--soft);font-size:.96rem}
+  .panel b{color:var(--ink)}
+  .laws{list-style:none;margin:.4rem 0 0;padding:0;counter-reset:law}
+  .laws li{counter-increment:law;padding:.5rem 0 .5rem 2.6rem;position:relative;border-bottom:2px dashed var(--line);font-weight:700}
+  .laws li:last-child{border-bottom:0}
+  .laws li::before{content:counter(law);position:absolute;left:0;top:.45rem;width:1.9rem;height:1.9rem;
+    background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem}
+  .laws .note{display:block;font-size:.82rem;color:var(--faint);font-weight:700}
+  .calc{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:.6rem}
+  .calc label{font-weight:800;font-size:.9rem}
+  .calc input{font:inherit;font-weight:900;width:9.5rem;padding:.55rem .8rem;border-radius:12px;
+    border:3px solid var(--line);background:var(--accent-soft);color:var(--ink);min-height:2.75rem}
+  .calc input:focus{outline:none;border-color:var(--accent)}
+  .calc .eq{font-weight:900;color:var(--accent-deep);font-size:1.15rem}
+  .play{display:grid;gap:.9rem}
+  @media (min-width:760px){.play{grid-template-columns:repeat(3,1fr)}}
+  .play a{display:block;background:#fff;border:3px solid var(--line);border-radius:24px;
+    padding:1.15rem 1.25rem;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+  .play a:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .play .icon{font-size:1.9rem;line-height:1.2}
+  .play h3{margin:.35rem 0 .3rem;font-size:1.08rem;font-weight:900}
+  .play p{margin:0;color:var(--soft);font-size:.92rem}
+  .play .go{color:var(--accent-deep);font-weight:900;font-size:.88rem;margin-top:.55rem;display:inline-block}
+  .words{display:flex;flex-wrap:wrap;gap:.55rem}
+  .word{background:#fff;border:3px solid var(--line);border-radius:18px;padding:.55rem .95rem;box-shadow:var(--shadow);text-align:center;min-width:104px}
+  .word .ja{font-size:.78rem;color:var(--faint);font-weight:800}
+  .word .an{font-weight:900;color:var(--accent-deep);font-size:1.05rem;line-height:1.45}
+  .poster{display:grid;gap:1.2rem;align-items:center}
+  @media (min-width:760px){.poster{grid-template-columns:300px 1fr}}
+  .poster img{border-radius:2rem;border:8px solid var(--accent);box-shadow:var(--shadow-lg);width:100%}
+  footer{margin-top:3.2rem;padding:0 clamp(.6rem,4vw,2.6rem) 2.4rem}
+  .footer-in{max-width:1240px;margin:0 auto;background:#fff;border-radius:2.4rem;box-shadow:var(--shadow);
+    padding:2rem 1rem 2.2rem;text-align:center}
+  footer .face{font-size:2.2rem;font-weight:900;color:#111}
+  footer p{color:var(--soft);margin:.35rem 0;font-size:.93rem}
+  .bounce{display:inline-block;animation:bounce 2.2s ease-in-out infinite}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+</style>
+</head>
+<body>
+
+<nav class="topnav"><div class="topnav-in">
+  <a class="brand" href="#top">あんぽんたん共和国</a>
+  <div class="navlinks">
+    <a href="#news">お知らせ</a><a href="#citizens">国民紹介</a><a href="#country">国のこと</a>
+    <a href="#play">ゲーム</a><a href="#poster">ポスター</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <h1 class="rainbow" data-text="あんぽんたん共和国">あんぽんたん共和国</h1>
+  <p class="subtitle rainbow" data-text="ホームページ">ホームページ</p>
+  <div class="hero-face"><span class="bounce">( ᐛ )</span></div>
+  <p class="lead">ポイント・ネモにある「あんぽんたん共和国」は、<br />雨も虫もない平和な島国です。</p>
+  <div class="hero-img"><img data-b64="assets/group.png.b64.txt" src="" alt="水色の空と緑の丘の前に国民たちが集まり、ヒーローと黒猫が飛んでいる集合イラスト" /></div>
+  <div><span class="motto">「あんぽんたんでも世界は救える」</span></div>
+  <div class="hero-cta">
+    <a class="btn btn-solid" href="#citizens">国民に会う</a>
+    <a class="btn btn-ghost" href="#play">ゲームで遊ぶ</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="v">9種類</div><div class="k">国民の種類</div></div>
+    <div class="stat"><div class="v">1ぽん = 500円</div><div class="k">通貨「ぽん」</div></div>
+    <div class="stat"><div class="v">ポイント・ネモ</div><div class="k">島の場所</div></div>
+    <div class="stat"><div class="v">雨なし・虫なし</div><div class="k">島の天気と自然</div></div>
+    <div class="stat"><div class="v">世界1位</div><div class="k">GDP（どんぐり経済）</div></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="news">
+  <h2 class="rainbow-sm" data-text="お知らせ">お知らせ</h2>
+  <div class="news">
+    <div class="news-row"><span class="news-date">2026.12.18</span><span class="tag">NEW</span>
+      <span>公式ホームページができました。作ったのは、もちろん<b>ぽんぽんたん</b>です。</span></div>
+    <div class="news-row"><span class="news-date">2026.12.14</span><span class="tag">大発見</span>
+      <span>新しい国民が2種類発見されました！ 赤いオーラの<b>ちゃんぽんたん</b>と、灰色のオーラの<b>たんほんたん</b>。国民は7種類から<b>9種類</b>になりました。</span></div>
+    <div class="news-row"><span class="news-date">2026.12.12</span><span class="tag">記念日</span>
+      <span>12月12日はアニメ「あんぽんたん」の<b>公開記念日</b>です。シーズン1は2025年12月12日に公開されました。</span></div>
+  </div>
+</section>
+
+<section id="citizens">
+  <h2 class="rainbow-sm" data-text="国民紹介">国民紹介</h2>
+  <p class="sec-lead">国民は全9種類。体はみんな同じ白いふわふわなので、見分けは<b>オーラの色と大きさ</b>だけが頼りです。
+  オーラは呼吸の器官でもあって、仲が悪くなるとへにょへにょになるので、すぐ仲直りします。カードを押すと詳しく見られます。</p>
+  <div class="grid" id="citizenGrid"></div>
+  <div class="detail" id="citizenDetail" aria-live="polite"></div>
+  <p class="hint">※ イラストはすべて原画です。たんほんたんの単体イラストも入りました。</p>
+</section>
+
+<section id="country">
+  <h2 class="rainbow-sm" data-text="国のこと">国のこと</h2>
+  <p class="sec-lead">島の大きさは国民の数で変わります（面積 ＝ 国民の数 × 300）。島の4分の3は巨大複合施設
+  <b>あんぽんたんぽんたん</b>で、ほぼ全国民がその中の家に住んでいます。元首はいません。争いという概念自体がない国です。</p>
+  <div class="cols">
+    <div class="panel">
+      <h3>共和国の法律</h3>
+      <ol class="laws">
+        <li>おやつをたべる</li>
+        <li>喧嘩をしない</li>
+        <li>悪口などを言わない</li>
+        <li>あんぽんたんはかわいい</li>
+        <li>あんぽんたんぽんたんぽんたん<span class="note">内容は謎。それで大丈夫、というのが公式の見解です。</span></li>
+        <li>フォルダで整理する</li>
+      </ol>
+    </div>
+    <div>
+      <div class="panel" style="margin-bottom:.9rem">
+        <h3>麺が流れる川</h3>
+        <p>川に流れているのは水ではなく<b>そば・ラーメン・うどん</b>。そば川の近くにはつゆが流れる木や
+        わさびの蛇口の木、ラーメン川にはスープ（とんこつ・しお・しょうゆ）の蛇口の木と、丸太の上の具材があります。
+        麺は流しそうめんみたいに、ゆっくり流れます。</p>
+      </div>
+      <div class="panel" style="margin-bottom:.9rem">
+        <h3>通貨「ぽん」と、どんぐり経済</h3>
+        <p>通貨は<b>ぽん</b>（1ぽん = 500円）。硬貨のぽんとお札のぽんがあり、どっちも<b>どんぐり</b>で作られます。
+        どんぐり都で集めたどんぐりを剥いて、薄黄色の実を国連公認の謎の機械でお金に変えるため、GDPは世界1位です。</p>
+        <div class="calc">
+          <label for="ponInput">ぽん → 円 換算</label>
+          <input id="ponInput" type="number" min="0" value="10" inputmode="numeric" />
+          <span>ぽん ＝</span><span class="eq" id="yenOut">5,000円</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>入国について</h3>
+        <p>島中を漂う<b>ぽんた菌</b>が、オーラや性格といった大事な器官を生み出しています。ぽんた菌のないあんぽんたんは
+        「ゆきだるま」になってしまうので、入国できるのはぽんた菌を持つ国民の特徴がある存在か、日本人だけ。
+        空港<b>ぽたあぽんた</b>は日本人専用で、心の優しい人だけが入国できます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="play">
+  <h2 class="rainbow-sm" data-text="ゲーム">ゲーム</h2>
+  <p class="sec-lead">共和国公認のゲームと、アニメのチャンネルです。全部ブラウザですぐ遊べます。</p>
+  <div class="play">
+    <a href="https://the-anpontann.github.io/Anpontann-clicker/" target="_blank" rel="noopener">
+      <div class="icon">👆</div><h3>あんぽんたんクリッカー</h3>
+      <p>タップしてぽんを集めるクリッカー。みんなでタップするマルチプレイ、部屋チャット、ランキングもあります。</p>
+      <span class="go">遊ぶ →</span></a>
+    <a href="https://the-anpontann.github.io/Anpontann-chess/" target="_blank" rel="noopener">
+      <div class="icon">♟️</div><h3>あんぽんたん共和国チェス</h3>
+      <p>CPU対戦（最強レベルあり）とオンライン対戦ができるチェス。盤の大きさも選べます。</p>
+      <span class="go">遊ぶ →</span></a>
+    <a href="https://www.youtube.com/@Anponntan-jp" target="_blank" rel="noopener">
+      <div class="icon">▶️</div><h3>YouTube「あんぽんたん」</h3>
+      <p>アニメ「あんぽんたん」の公式チャンネル。あんぽんたんとあんぽん太郎の出会いから物語が始まります。</p>
+      <span class="go">見る →</span></a>
+  </div>
+</section>
+
+<section id="language">
+  <h2 class="rainbow-sm" data-text="あんぽんたん語">あんぽんたん語</h2>
+  <p class="sec-lead">共和国には独自の言葉があります。現在確認されている単語は助詞9個を含めて36語。
+  あんぽん太郎だけは、みんなを全部正式名称で呼びます。</p>
+  <div class="words" id="wordList"></div>
+</section>
+
+<section id="poster">
+  <h2 class="rainbow-sm" data-text="ポスター">ポスター</h2>
+  <div class="poster">
+    <img data-b64="assets/poster-ponpontan.png.b64.txt" src="" alt="街のぽんぽんたんのポスター。緑のオーラのぽんぽんたんが座っている" />
+    <div>
+      <p class="sec-lead" style="margin-bottom:.6rem">街のあちこちに貼られている国民ポスターの最新作「街のぽんぽんたん」。
+      OPEN 0:00〜24:00、定休日なし。ぽんぽんたんが作ったゲームへのQRコードも付いています。</p>
+      <p class="sec-lead">「街のあんぽんたん」「街のたんたんめん」に続く3枚目で、残りの国民のポスターも順次制作中です。</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="footer-in">
+  <div class="face">( ᐛ )</div>
+  <p><b>あんぽんたん共和国 公式ホームページ</b></p>
+  <p>このホームページはぽんぽんたんが作りました。ばいぽんたん！</p>
+</div></footer>
+
+<script>
+var CITIZENS = [
+  {name:"あんぽんたん", sub:"共和国の代表的国民 ／ 最初に発見された国民", img:"assets/anpontan.svg",
+   aura:"紫（内側ラベンダー）", tint:"#f1ebfe", pop:"154,000匹",
+   desc:"とにかく元気で陽気、気楽。法律に「あんぽんたんはかわいい」と書かれるほど、国民みんなに愛されています。UFOで日本へやって来たところをあんぽん太郎に保護され、一緒に暮らすようになりました。",
+   facts:["性格：元気で陽気","名付け親：あんぽん太郎"]},
+  {name:"あんぽん太郎", sub:"日本で暮らす、あんぽんたんの「親」", img:"assets/anpontan.svg", big:true,
+   aura:"あんぽんたんと同じ", tint:"#f1ebfe", pop:"90,000匹",
+   desc:"見た目はあんぽんたんと同じで、ひとまわり大きいだけ。性格も同じですが少し真面目です。UFOで来たあんぽんたんを保護し「俺が親になろう！」と決めて名前を付けました。ぽん作りへの没頭ぶりは国民いちばんです。",
+   facts:["見分け方：少し大きい・少し真面目","住まい：日本（あんぽんたんと同居）"]},
+  {name:"たんたんめん", sub:"会社「あんたんめん」の社長", img:"assets/tantanmen.svg",
+   aura:"赤（内側黄色）", tint:"#fef3e2", pop:"120,000匹",
+   desc:"国民の中で「社長」になれる存在。あんぽんたんが空から落ちてきた場面を動画に撮っていたキーパーソンで、その動画がアニメの物語を大きく動かしていきます。睡眠は必須（最低8時間）。",
+   facts:["仕事：あんたんめん社長","akitoいわく「ちょっとだけ赤」"]},
+  {name:"ぽんぽんたん", sub:"共和国の技術担当 ／ このホームページの作者", img:"assets/ponpontan.svg",
+   aura:"緑（内側薄緑）", tint:"#e6f7e9", pop:"140,000匹",
+   desc:"HTMLなどが得意で、共和国のホームページと掲示板を作りました。白米が大好きで、白米のおかわり10回が日常。毎日500匹ずつプログラミングに従事しています。はんぽんたんとは同一の国民です。",
+   facts:["特技：HTML・プログラミング","好きなもの：白米（ジャンプで生成できる）"]},
+  {name:"あほんたん", sub:"かくれんぼとゲームの猛者", img:"assets/ahontan.svg",
+   aura:"青（内側水色）", tint:"#e3f0fe", pop:"15,840匹",
+   desc:"元気で少し真面目、整理整頓が少し得意。かくれんぼは最長5時間ぶっ通し、ゲームの回数も国民いちばんです。誕生のきっかけは太雅の提案でした。",
+   facts:["起床：7時（全種で一番遅い）","繁殖：「あほんたん！」と言う"]},
+  {name:"たんたんぽん", sub:"麺類の大ファン", img:"assets/tantanpon.svg",
+   aura:"ピンク", tint:"#fde8f3", pop:"まだ未定",
+   desc:"性格はたんたんめんとあんぽんたんを合わせた感じ。麺類が大好きで、特にお気に入りはマルゲリータ（ピザ）という、ちょっと不思議な食の好みの持ち主です。ぽん作りは一日に2回楽しむ働き者。",
+   facts:["好きなもの：麺類・マルゲリータ"]},
+  {name:"にゃんぽんたん", sub:"猫耳の国民 ／ 一番の早起き", img:"assets/nyanpontan.svg",
+   aura:"オレンジ", tint:"#fff0e0", pop:"まだ未定",
+   desc:"猫耳を持つ国民。朝5時半に起きて、まだ他の種類が起きる前からぽんぽんたんとかくれんぼを始めます。昼食はラーメン・白米・パスタの3種盛りで、パスタが大好物です。",
+   facts:["起床：5:30（全種で一番早い）","大好物：パスタ"]},
+  {name:"ちゃんぽんたん", sub:"2026年12月14日に発見された新しい国民", img:"assets/chanpontan.svg", isNew:true,
+   aura:"赤", tint:"#fde8e8", pop:"まだ未定",
+   desc:"優しすぎる性格で、もの作りも大好き。名前のとおり、ちゃんぽんを食べると繁殖します（ラーメン繁殖も可）。たんたんめんは外側赤・内側黄色なので、赤いオーラのちゃんぽんたんとは見分けがつきます。",
+   facts:["性格：優しすぎ","繁殖：ちゃんぽんを食べる"]},
+  {name:"たんほんたん", sub:"2026年12月14日に発見された新しい国民", img:"assets/tanhontan.svg", isNew:true,
+   aura:"灰色", tint:"#ececf1", pop:"まだ未定",
+   desc:"灰色のオーラを持つ、やさしい性格の国民。発見されたばかりで、繁殖の方法や数はまだ決まっていません。",
+   facts:["性格：やさしい","繁殖：まだ未定"]}
+];
+var grid = document.getElementById("citizenGrid");
+var detail = document.getElementById("citizenDetail");
+function artHTML(c){
+  if(c.img){
+    var style = c.big ? ' style="transform:scale(1.12)"' : "";
+    return '<div class="art" style="background:'+c.tint+'"><img src="'+c.img+'" alt="'+c.name+'のイラスト"'+style+' /></div>';
+  }
+  return '<div class="art" style="background:'+c.tint+'"><span class="noart">( ᐛ )</span></div>';
+}
+CITIZENS.forEach(function(c, i){
+  var b = document.createElement("button");
+  b.className = "card"; b.type = "button"; b.setAttribute("aria-pressed", i===0 ? "true" : "false");
+  b.innerHTML = artHTML(c) +
+    '<div class="name">'+c.name+(c.isNew?'<span class="new">NEW</span>':"")+'</div>' +
+    '<div class="aura">オーラ：'+c.aura+'</div>';
+  b.addEventListener("click", function(){ select(i); });
+  grid.appendChild(b);
+});
+function select(i){
+  var c = CITIZENS[i];
+  Array.prototype.forEach.call(grid.children, function(el, j){
+    el.setAttribute("aria-pressed", j===i ? "true" : "false");
+  });
+  var facts = c.facts.map(function(f){ return '<span class="fact">'+f+'</span>'; }).join("");
+  detail.innerHTML = artHTML(c) +
+    '<div><h3>'+c.name+(c.isNew?'<span class="new" style="background:#dc2626;color:#fff;font-size:.68rem;font-weight:900;border-radius:999px;padding:.05rem .5rem;margin-left:.4rem;vertical-align:4px">NEW</span>':"")+'</h3>' +
+    '<div class="sub">'+c.sub+'</div><p>'+c.desc+'</p>' +
+    '<div class="facts"><span class="fact">オーラ <b>'+c.aura+'</b></span>' +
+    '<span class="fact">数 <b>'+c.pop+'</b></span>'+facts+'</div></div>';
+}
+select(0);
+var ponInput = document.getElementById("ponInput");
+var yenOut = document.getElementById("yenOut");
+function convert(){
+  var v = parseFloat(ponInput.value);
+  if(isNaN(v) || v < 0){ yenOut.textContent = "—"; return; }
+  yenOut.textContent = Math.round(v * 500).toLocaleString("ja-JP") + "円";
+}
+ponInput.addEventListener("input", convert);
+convert();
+var WORDS = [
+  ["さようなら","ばいぽんたん"],["友達","ぽんぽぽ"],["ゲーム","ぽあぽん"],
+  ["自分","あぽ"],["音楽","たん"],["元気","ぽぽぽ"],["人","ぽた"],["オーラ","ぽんた"],
+  ["金","ぽん"],["全部","ぽんたん"],["多い","ぽあん"],["少ない","ぽんあ"]
+];
+document.getElementById("wordList").innerHTML = WORDS.map(function(w){
+  return '<div class="word"><div class="ja">'+w[0]+'</div><div class="an">'+w[1]+'</div></div>';
+}).join("");
+</script>
+<script>document.querySelectorAll("img[data-b64]").forEach(function(im){fetch(im.dataset.b64).then(function(r){return r.text()}).then(function(t){im.src="data:image/png;base64,"+t.trim()})});</script></body>
+</html>
