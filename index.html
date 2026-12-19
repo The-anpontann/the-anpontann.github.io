@@ -142,9 +142,14 @@
   .word{background:#fff;border:3px solid var(--line);border-radius:18px;padding:.55rem .95rem;box-shadow:var(--shadow);text-align:center;min-width:104px}
   .word .ja{font-size:.78rem;color:var(--faint);font-weight:800}
   .word .an{font-weight:900;color:var(--accent-deep);font-size:1.05rem;line-height:1.45}
-  .poster{display:grid;gap:1.2rem;align-items:center}
-  @media (min-width:760px){.poster{grid-template-columns:300px 1fr}}
-  .poster img{border-radius:2rem;border:8px solid var(--accent);box-shadow:var(--shadow-lg);width:100%}
+  .posters{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+  @media (min-width:760px){.posters{grid-template-columns:repeat(4,1fr);gap:1.1rem}}
+  .posters figure{margin:0;text-align:center}
+  .posters a{display:block;border-radius:1.4rem;overflow:hidden;border:5px solid var(--accent);
+    box-shadow:var(--shadow);background:#fff;transition:transform .15s}
+  .posters a:hover{transform:translateY(-3px)}
+  .posters img{width:100%;height:auto}
+  .posters figcaption{font-weight:900;margin-top:.45rem;line-height:1.4}
   footer{margin-top:3.2rem;padding:0 clamp(.6rem,4vw,2.6rem) 2.4rem}
   .footer-in{max-width:1240px;margin:0 auto;background:#fff;border-radius:2.4rem;box-shadow:var(--shadow);
     padding:2rem 1rem 2.2rem;text-align:center}
@@ -189,7 +194,9 @@
 <section id="news">
   <h2 class="rainbow-sm" data-text="お知らせ">お知らせ</h2>
   <div class="news">
-    <div class="news-row"><span class="news-date">2026.12.18</span><span class="tag">NEW</span>
+    <div class="news-row"><span class="news-date">2026.12.19</span><span class="tag">NEW</span>
+      <span>国民ポスターが<b>8枚</b>そろいました。<a href="#poster">ポスター</a>で全部見られます。</span></div>
+    <div class="news-row"><span class="news-date">2026.12.18</span><span class="tag">公開</span>
       <span>公式ホームページができました。作ったのは、もちろん<b>ぽんぽんたん</b>です。</span></div>
     <div class="news-row"><span class="news-date">2026.12.14</span><span class="tag">大発見</span>
       <span>新しい国民が2種類発見されました！ 赤いオーラの<b>ちゃんぽんたん</b>と、灰色のオーラの<b>たんほんたん</b>。国民は7種類から<b>9種類</b>になりました。</span></div>
@@ -278,13 +285,18 @@
 
 <section id="poster">
   <h2 class="rainbow-sm" data-text="ポスター">ポスター</h2>
-  <div class="poster">
-    <img data-b64="assets/poster-ponpontan.png.b64.txt" src="" alt="街のぽんぽんたんのポスター。緑のオーラのぽんぽんたんが座っている" />
-    <div>
-      <p class="sec-lead" style="margin-bottom:.6rem">街のあちこちに貼られている国民ポスターの最新作「街のぽんぽんたん」。
-      OPEN 0:00〜24:00、定休日なし。ぽんぽんたんが作ったゲームへのQRコードも付いています。</p>
-      <p class="sec-lead">「街のあんぽんたん」「街のたんたんめん」に続く3枚目で、残りの国民のポスターも順次制作中です。</p>
-    </div>
+  <p class="sec-lead">街のあちこちに貼られている国民ポスター、全8枚です。背景の色はそれぞれのオーラの色で、
+  かくれんぼの時間も国民ごとに違います。定休日はなし。ホームページへのQRコードも付いています。
+  ポスターを押すと大きく見られます。あんぽん太郎のポスターはまだありません。</p>
+  <div class="posters">
+    <figure><a data-b64-link="assets/poster-anpontan.png.b64.txt" href="#"><img data-b64="assets/poster-anpontan.png.b64.txt" src="" width="1654" height="2339" loading="lazy" alt="街のあんぽんたんのポスター。紫の背景に紫のオーラのあんぽんたんが座っている" /></a><figcaption>あんぽんたん</figcaption></figure>
+    <figure><a data-b64-link="assets/poster-tantanmen.png.b64.txt" href="#"><img data-b64="assets/poster-tantanmen.png.b64.txt" src="" width="1654" height="2339" loading="lazy" alt="街のたんたんめんのポスター" /></a><figcaption>たんたんめん</figcaption></figure>
+    <figure><a data-b64-link="assets/poster-ahontan.png.b64.txt" href="#"><img data-b64="assets/poster-ahontan.png.b64.txt" src="" width="1654" height="2339" loading="lazy" alt="街のあほんたんのポスター" /></a><figcaption>あほんたん</figcaption></figure>
+    <figure><a data-b64-link="assets/poster-ponpontan.png.b64.txt" href="#"><img data-b64="assets/poster-ponpontan.png.b64.txt" src="" width="1654" height="2339" loading="lazy" alt="街のぽんぽんたんのポスター" /></a><figcaption>ぽんぽんたん</figcaption></figure>
+    <figure><a data-b64-link="assets/poster-nyanpontan.png.b64.txt" href="#"><img data-b64="assets/poster-nyanpontan.png.b64.txt" src="" width="1654" height="2339" loading="lazy" alt="街のにゃんぽんたんのポスター" /></a><figcaption>にゃんぽんたん</figcaption></figure>
+    <figure><a data-b64-link="assets/poster-tantanpon.png.b64.txt" href="#"><img data-b64="assets/poster-tantanpon.png.b64.txt" src="" width="1654" height="2339" loading="lazy" alt="たんたんぽんのポスター。ピンクの背景にピンクのオーラのたんたんぽんが座っている" /></a><figcaption>たんたんぽん</figcaption></figure>
+    <figure><a data-b64-link="assets/poster-chanpontan.png.b64.txt" href="#"><img data-b64="assets/poster-chanpontan.png.b64.txt" src="" width="1654" height="2339" loading="lazy" alt="街のちゃんぽんたんのポスター" /></a><figcaption>ちゃんぽんたん</figcaption></figure>
+    <figure><a data-b64-link="assets/poster-tanhontan.png.b64.txt" href="#"><img data-b64="assets/poster-tanhontan.png.b64.txt" src="" width="1654" height="2339" loading="lazy" alt="街のたんほんたんのポスター" /></a><figcaption>たんほんたん</figcaption></figure>
   </div>
 </section>
 
@@ -384,5 +396,5 @@ document.getElementById("wordList").innerHTML = WORDS.map(function(w){
   return '<div class="word"><div class="ja">'+w[0]+'</div><div class="an">'+w[1]+'</div></div>';
 }).join("");
 </script>
-<script>document.querySelectorAll("img[data-b64]").forEach(function(im){fetch(im.dataset.b64).then(function(r){return r.text()}).then(function(t){im.src="data:image/png;base64,"+t.trim()})});</script></body>
+<script>document.querySelectorAll("img[data-b64]").forEach(function(im){fetch(im.dataset.b64).then(function(r){return r.text()}).then(function(t){var u="data:image/png;base64,"+t.trim();im.src=u;var a=im.closest("a");if(a)a.href=u})});</script></body>
 </html>
